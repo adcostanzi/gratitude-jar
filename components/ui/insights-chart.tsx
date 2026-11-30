@@ -42,50 +42,53 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
         
         {week ? (
         <>
-        <div className="grid grid-cols-4">
+        <div className="flex justify-between">
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
             <CardTitle className="row-span-1 col-span-5">Weekly Activity</CardTitle>
             <CardDescription className="row-span-1 col-span-5">Gratitude entries over the last 7 days.</CardDescription>
           </div>
           
-          <div className="flex justify-end max-w-[250px]">
-            <CalendarIcon className="m-1 align-center" />
-            <span className="m-1 font-bold">
-              { periodEntries }
-            </span>
-          </div>
-          
-          <div className="flex justify-end max-w-[250px]">
-              <HeartIcon className="m-1" />
+          <div className="flex justify-end">
+            <div className="flex justify-end max-w-[250px]">
+              <CalendarIcon className="m-1 align-center" />
               <span className="m-1 font-bold">
-                { totalEntries }
+                { periodEntries }
               </span>
+            </div>
+            
+            <div className="flex justify-end max-w-[250px]">
+                <HeartIcon className="m-1" />
+                <span className="m-1 font-bold">
+                  { totalEntries }
+                </span>
+            </div>
           </div>
           
         </div>
         </>
         ) : (
         <>
-        <div className="grid grid-cols-4">
+        <div className="flex justify-between">
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
             <CardTitle className="row-span-1 col-span-5">Monthly Activity</CardTitle>
             <CardDescription className="row-span-1 col-span-5">Gratitude entries by month over the last year.</CardDescription>
           </div>
+          <div className="flex justify-end">
+            <div className="flex max-w-[250px]">
+              <CalendarIcon className="m-1 align-center" />
+              <span className="m-1 font-bold">
+                { periodEntries }
+              </span>
+            </div>
 
-          <div className="flex max-w-[250px]">
-            <CalendarIcon className="m-1 align-center" />
-            <span className="m-1 font-bold">
-              { periodEntries }
-            </span>
-          </div>
-
-          <div className="flex max-w-[250px]">
-            <HeartIcon className="m-1" />
-            <span className="m-1 font-bold">
-              { totalEntries }
-            </span>
+            <div className="flex max-w-[250px]">
+              <HeartIcon className="m-1" />
+              <span className="m-1 font-bold">
+                { totalEntries }
+              </span>
+            </div>
           </div>
         </div>
         </>

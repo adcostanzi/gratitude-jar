@@ -157,7 +157,7 @@ export default async function InsightsPage() {
 
 
           {/* Scroll Area */}
-          <ScrollArea className="col-span-1"> 
+          <ScrollArea className="col-span-1 max-h-[550px]"> 
             <h2 className="font-bold text-center">Today's Memories</h2>
             <Separator className="my-2" />
             {todayEntries?.map((entry) => (
