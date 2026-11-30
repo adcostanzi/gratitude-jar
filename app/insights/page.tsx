@@ -147,14 +147,12 @@ export default async function InsightsPage() {
               <TabsTrigger value="monthly">Month</TabsTrigger>
             </TabsList>
             <TabsContent value="weekly">
-              <InsightsChart chartData={dailyChartData} className="col-span-2 h-full" week={true} totalEntries={totalEntries} periodEntries={weeklyEntries}/>
+              <InsightsChart chartData={dailyChartData} className="col-span-2 h-full" isWeekSelected={true} totalEntries={totalEntries} periodEntries={weeklyEntries}/>
             </TabsContent>
             <TabsContent value="monthly">
-              <InsightsChart chartData={monthlyChartData} className="col-span-2 h-full" week={false} totalEntries={totalEntries} periodEntries={yearEntries}/>
+              <InsightsChart chartData={monthlyChartData} className="col-span-2 h-full" isWeekSelected={false} totalEntries={totalEntries} periodEntries={yearEntries}/>
             </TabsContent>
           </Tabs>
-
-
 
           {/* Scroll Area */}
           <ScrollArea className="col-span-1 max-h-[550px] mt-10"> 

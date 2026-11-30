@@ -22,8 +22,10 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 
-export const description = "A bar chart"
+export const description = "Entries bar chart"
 
+
+// Chart Settings
 const chartConfig = {
   desktop: {
     label: "Count",
@@ -31,22 +33,23 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
+// Chart Props
 interface InsightsChartProps {
   chartData: any;
   className: string;
-  week: boolean;
+  isWeekSelected: boolean;
   totalEntries: number;
   periodEntries: number;
 }
 
-export function InsightsChart({chartData, className, week, totalEntries, periodEntries}:InsightsChartProps) {
+export function InsightsChart({chartData, className, isWeekSelected, totalEntries, periodEntries}:InsightsChartProps) {
   return (
     <Card className={className}>
       <CardHeader>
 
-        
-        {week ? (
+        {isWeekSelected ? (
         <>
+        {/* Renders Weekly Chart */}
         <div className="flex justify-between">
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6 ">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1 hidden lg:block"/>
@@ -55,6 +58,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
           </div>
           
           <div className="flex justify-end">
+            {/* Weekly Entries */}
             <HoverCard openDelay={0} closeDelay={100}>
               <HoverCardTrigger>
                 <div className="flex justify-end max-w-[250px]">
@@ -65,10 +69,11 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
                 </div>
               </HoverCardTrigger>
               <HoverCardContent>
-                Total Entries
+                Weekly Entries
               </HoverCardContent>
             </HoverCard>
             
+            {/* Total Entries */}
             <HoverCard openDelay={0} closeDelay={100}>
               <HoverCardTrigger>
                 <div className="flex justify-end max-w-[250px]">
@@ -79,7 +84,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
               </div>
               </HoverCardTrigger>
               <HoverCardContent>
-                Weekly Entries
+                Total Entries
               </HoverCardContent>
             </HoverCard>
             
@@ -89,6 +94,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
         </>
         ) : (
         <>
+        {/* Renders Yearly Chart */}
         <div className="flex justify-between">
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
@@ -96,7 +102,9 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
             <CardDescription className="row-span-1 col-span-5">Gratitude entries by month over the last year.</CardDescription>
           </div>
 
+          
           <div className="flex justify-end">
+            {/* Yearly Entries */}
             <HoverCard openDelay={0} closeDelay={100}>
               <HoverCardTrigger>
                 <div className="flex justify-end max-w-[250px]">
@@ -107,10 +115,11 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
                 </div>
               </HoverCardTrigger>
               <HoverCardContent>
-                Total Entries
+                Yearly Entries
               </HoverCardContent>
             </HoverCard>
             
+            {/* Total Entries */}
             <HoverCard openDelay={0} closeDelay={100}>
               <HoverCardTrigger>
                 <div className="flex justify-end max-w-[250px]">
@@ -121,7 +130,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
               </div>
               </HoverCardTrigger>
               <HoverCardContent>
-                Yearly Entries
+                Total Entries
               </HoverCardContent>
             </HoverCard>
             
@@ -129,11 +138,9 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
         </div>
         </>
         )}
-        
-        
-
-        
       </CardHeader>
+
+      {/* Chart Render Settings */}
       <CardContent className="h-full">
         <ChartContainer config={chartConfig}>
           <BarChart accessibilityLayer data={chartData}>
