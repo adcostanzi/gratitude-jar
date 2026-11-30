@@ -1,13 +1,12 @@
 "use client"
 
-import { TrendingUp } from "lucide-react"
+import { ChartNoAxesColumn, HeartIcon, CalendarIcon } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -30,21 +29,78 @@ const chartConfig = {
 interface InsightsChartProps {
   chartData: any;
   className: string;
+  week: boolean;
+  totalEntries: number;
+  periodEntries: number;
 }
 
-export function InsightsChart({chartData, className}:InsightsChartProps) {
+export function InsightsChart({chartData, className, week, totalEntries, periodEntries}:InsightsChartProps) {
   return (
     <Card className={className}>
       <CardHeader>
-        <CardTitle>Weekly Activity</CardTitle>
-        <CardDescription>Gratitude entries over the last 7 days.</CardDescription>
+
+        
+        {week ? (
+        <>
+        <div className="grid grid-cols-4">
+          <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
+            <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
+            <CardTitle className="row-span-1 col-span-5">Weekly Activity</CardTitle>
+            <CardDescription className="row-span-1 col-span-5">Gratitude entries over the last 7 days.</CardDescription>
+          </div>
+          
+          <div className="flex justify-end max-w-[250px]">
+            <CalendarIcon className="m-1 align-center" />
+            <span className="m-1 font-bold">
+              { periodEntries }
+            </span>
+          </div>
+          
+          <div className="flex justify-end max-w-[250px]">
+              <HeartIcon className="m-1" />
+              <span className="m-1 font-bold">
+                { totalEntries }
+              </span>
+          </div>
+          
+        </div>
+        </>
+        ) : (
+        <>
+        <div className="grid grid-cols-4">
+          <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
+            <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
+            <CardTitle className="row-span-1 col-span-5">Monthly Activity</CardTitle>
+            <CardDescription className="row-span-1 col-span-5">Gratitude entries by month over the last year.</CardDescription>
+          </div>
+
+          <div className="flex max-w-[250px]">
+            <CalendarIcon className="m-1 align-center" />
+            <span className="m-1 font-bold">
+              { periodEntries }
+            </span>
+          </div>
+
+          <div className="flex max-w-[250px]">
+            <HeartIcon className="m-1" />
+            <span className="m-1 font-bold">
+              { totalEntries }
+            </span>
+          </div>
+        </div>
+        </>
+        )}
+        
+        
+
+        
       </CardHeader>
       <CardContent className="h-full">
         <ChartContainer config={chartConfig}>
           <BarChart accessibilityLayer data={chartData}>
             <CartesianGrid vertical={false} />
             <XAxis
-              dataKey="day"
+              dataKey="bar"
               tickLine={false}
               tickMargin={10}
               axisLine={false}
@@ -54,11 +110,10 @@ export function InsightsChart({chartData, className}:InsightsChartProps) {
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Bar dataKey="count" fill="var(--color-desktop)" radius={8} />
+            <Bar dataKey="entries" fill="var(--color-desktop)" radius={8} />
           </BarChart>
         </ChartContainer>
       </CardContent>
-
     </Card>
   )
 }
