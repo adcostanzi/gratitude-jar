@@ -138,7 +138,7 @@ export default async function InsightsPage() {
         </div>
 
         {/* BODY */}
-        <div className="grid grid-cols-3 gap-10 w-full">
+        <div className="grid lg:grid-cols-3 lg:gap-10 w-full grid-cols-1 ">
         
           {/* Chart */}
           <Tabs defaultValue="weekly" className="col-span-2">
@@ -157,7 +157,7 @@ export default async function InsightsPage() {
 
 
           {/* Scroll Area */}
-          <ScrollArea className="col-span-1 max-h-[550px]"> 
+          <ScrollArea className="col-span-1 max-h-[550px] mt-10"> 
             <h2 className="font-bold text-center">Today's Memories</h2>
             <Separator className="my-2" />
             {todayEntries?.map((entry) => (

@@ -48,10 +48,10 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
         {week ? (
         <>
         <div className="flex justify-between">
-          <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
-            <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
+          <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6 ">
+            <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1 hidden lg:block"/>
             <CardTitle className="row-span-1 col-span-5">Weekly Activity</CardTitle>
-            <CardDescription className="row-span-1 col-span-5">Gratitude entries over the last 7 days.</CardDescription>
+            <CardDescription className="row-span-1 col-span-5 hidden md:block">Gratitude entries over the last 7 days.</CardDescription>
           </div>
           
           <div className="flex justify-end">
