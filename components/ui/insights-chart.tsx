@@ -10,6 +10,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { 
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger
+ } from "@/components/ui/hover-card"
 import {
   ChartContainer,
   ChartTooltip,
@@ -50,19 +55,34 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
           </div>
           
           <div className="flex justify-end">
-            <div className="flex justify-end max-w-[250px]">
-              <CalendarIcon className="m-1 align-center" />
-              <span className="m-1 font-bold">
-                { periodEntries }
-              </span>
-            </div>
+            <HoverCard openDelay={0} closeDelay={100}>
+              <HoverCardTrigger>
+                <div className="flex justify-end max-w-[250px]">
+                  <CalendarIcon className="m-1 align-center" />
+                  <span className="m-1 font-bold">
+                    { periodEntries }
+                  </span>
+                </div>
+              </HoverCardTrigger>
+              <HoverCardContent>
+                Total Entries
+              </HoverCardContent>
+            </HoverCard>
             
-            <div className="flex justify-end max-w-[250px]">
-                <HeartIcon className="m-1" />
-                <span className="m-1 font-bold">
-                  { totalEntries }
-                </span>
-            </div>
+            <HoverCard openDelay={0} closeDelay={100}>
+              <HoverCardTrigger>
+                <div className="flex justify-end max-w-[250px]">
+                  <HeartIcon className="m-1" />
+                  <span className="m-1 font-bold">
+                    { totalEntries }
+                  </span>
+              </div>
+              </HoverCardTrigger>
+              <HoverCardContent>
+                Weekly Entries
+              </HoverCardContent>
+            </HoverCard>
+            
           </div>
           
         </div>
@@ -75,20 +95,36 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
             <CardTitle className="row-span-1 col-span-5">Monthly Activity</CardTitle>
             <CardDescription className="row-span-1 col-span-5">Gratitude entries by month over the last year.</CardDescription>
           </div>
-          <div className="flex justify-end">
-            <div className="flex max-w-[250px]">
-              <CalendarIcon className="m-1 align-center" />
-              <span className="m-1 font-bold">
-                { periodEntries }
-              </span>
-            </div>
 
-            <div className="flex max-w-[250px]">
-              <HeartIcon className="m-1" />
-              <span className="m-1 font-bold">
-                { totalEntries }
-              </span>
-            </div>
+          <div className="flex justify-end">
+            <HoverCard openDelay={0} closeDelay={100}>
+              <HoverCardTrigger>
+                <div className="flex justify-end max-w-[250px]">
+                  <CalendarIcon className="m-1 align-center" />
+                  <span className="m-1 font-bold">
+                    { periodEntries }
+                  </span>
+                </div>
+              </HoverCardTrigger>
+              <HoverCardContent>
+                Total Entries
+              </HoverCardContent>
+            </HoverCard>
+            
+            <HoverCard openDelay={0} closeDelay={100}>
+              <HoverCardTrigger>
+                <div className="flex justify-end max-w-[250px]">
+                  <HeartIcon className="m-1" />
+                  <span className="m-1 font-bold">
+                    { totalEntries }
+                  </span>
+              </div>
+              </HoverCardTrigger>
+              <HoverCardContent>
+                Yearly Entries
+              </HoverCardContent>
+            </HoverCard>
+            
           </div>
         </div>
         </>
