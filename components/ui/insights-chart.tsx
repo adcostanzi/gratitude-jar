@@ -36,7 +36,7 @@ interface InsightsChartProps {
 
 export function InsightsChart({chartData, className, week, totalEntries, periodEntries}:InsightsChartProps) {
   return (
-    <Card className={className}>
+    <Card className={`${className} !bg-white !text-jar-charcoal`}>
       <CardHeader>
 
         
@@ -46,7 +46,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
             <CardTitle className="row-span-1 col-span-5">Weekly Activity</CardTitle>
-            <CardDescription className="row-span-1 col-span-5">Gratitude entries over the last 7 days.</CardDescription>
+            <CardDescription className="row-span-1 col-span-5 text-jar-gray">Gratitude entries over the last 7 days.</CardDescription>
           </div>
           
           <div className="flex justify-end max-w-[250px]">
@@ -71,7 +71,7 @@ export function InsightsChart({chartData, className, week, totalEntries, periodE
           <div className="grid col-span-2 grid-flow-col grid-rows-2 grid-cols-6">
             <ChartNoAxesColumn className="size-10 align-center row-span-2 col-span-1"/>
             <CardTitle className="row-span-1 col-span-5">Monthly Activity</CardTitle>
-            <CardDescription className="row-span-1 col-span-5">Gratitude entries by month over the last year.</CardDescription>
+            <CardDescription className="row-span-1 col-span-5 text-jar-gray">Gratitude entries by month over the last year.</CardDescription>
           </div>
 
           <div className="flex max-w-[250px]">

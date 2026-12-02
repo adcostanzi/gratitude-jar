@@ -127,7 +127,8 @@ export default async function InsightsPage() {
 
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-white p-8 text-jar-charcoal">Loading...</div>}>
+      <div className="min-h-screen bg-white text-jar-charcoal">
       <main className="mx-auto p-8 w-auto max-w-7xl">
         {/* HEADER */}
         <div className="mx-auto mb-8 flex max-w-3xl flex-col items-center text-center">
@@ -142,9 +143,9 @@ export default async function InsightsPage() {
         
           {/* Chart */}
           <Tabs defaultValue="weekly" className="col-span-2">
-            <TabsList>
-              <TabsTrigger value="weekly">Week</TabsTrigger>
-              <TabsTrigger value="monthly">Month</TabsTrigger>
+            <TabsList className="bg-jar-sage-light">
+              <TabsTrigger className="text-jar-charcoal dark:text-jar-charcoal dark:hover:text-jar-charcoal dark:data-[state=active]:bg-white dark:data-[state=active]:text-jar-charcoal" value="weekly">Week</TabsTrigger>
+              <TabsTrigger className="text-jar-charcoal dark:text-jar-charcoal dark:hover:text-jar-charcoal dark:data-[state=active]:bg-white dark:data-[state=active]:text-jar-charcoal" value="monthly">Month</TabsTrigger>
             </TabsList>
             <TabsContent value="weekly">
               <InsightsChart chartData={dailyChartData} className="col-span-2 h-full" week={true} totalEntries={totalEntries} periodEntries={weeklyEntries}/>
@@ -169,6 +170,7 @@ export default async function InsightsPage() {
           </ScrollArea>
         </div>
       </main>
+      </div>
     </Suspense>
   );
 }
