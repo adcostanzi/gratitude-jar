@@ -78,10 +78,10 @@ export default function RandomMemoryJar({ hasEntries }: RandomMemoryJarProps) {
         </button>
       </DialogTrigger>
 
-      <DialogContent>
+      <DialogContent className="!bg-white !text-jar-charcoal [&_[data-slot=dialog-close]]:!text-jar-charcoal">
         <DialogHeader>
           <DialogTitle>Your gratitude memory</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="!text-jar-gray">
             Take a moment to revisit something you were grateful for.
           </DialogDescription>
         </DialogHeader>
