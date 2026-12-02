@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import RandomMemoryJar from "@/components/random-memory-jar";
 import Link from "next/link";
 import { Suspense } from "react";
+import Loading from "./loading";
 
 async function HomeContent() {
   const supabase = await createClient();
@@ -77,7 +78,7 @@ async function HomeContent() {
 }
 export default function Home() {
   return (
-    <Suspense fallback={<p>Loading your gratitude jar...</p>}>
+    <Suspense fallback={<Loading />}>
       <HomeContent />
     </Suspense>
   );

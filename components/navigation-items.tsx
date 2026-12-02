@@ -9,7 +9,6 @@ import {
 import Image from "next/image";
 import AddEntryDialog from "@/components/ui/add-entry-dialog";
 
-
 const navigationItems = [
   {
     label: "Home",
@@ -19,7 +18,7 @@ const navigationItems = [
   },
   {
     label: "Memories",
-    href: "/memories", 
+    href: "/memories",
     icon: BookOpen,
     color: "bg-jar-peach",
   },
@@ -31,7 +30,7 @@ const navigationItems = [
   },
   {
     label: "Settings",
-    href: "/",
+    href: "/settings",
     icon: Settings,
     color: "bg-jar-gold-light",
   },
