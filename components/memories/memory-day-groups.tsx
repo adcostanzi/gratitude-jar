@@ -16,10 +16,14 @@ function dayInfo(value: string, timeZone: string) {
     day: "2-digit",
   };
   const parts = new Intl.DateTimeFormat("en-US", options).formatToParts(date);
-  const piece = (kind: string) => parts.find((part) => part.type === kind)?.value ?? "";
+  const piece = (kind: string) =>
+    parts.find((part) => part.type === kind)?.value ?? "";
   return {
     key: `${piece("year")}-${piece("month")}-${piece("day")}`,
-    heading: new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone }).format(date),
+    heading: new Intl.DateTimeFormat("en-US", {
+      dateStyle: "full",
+      timeZone,
+    }).format(date),
   };
 }
 
@@ -48,16 +52,30 @@ export default function MemoryDayGroups({ memories }: { memories: Memory[] }) {
   return (
     <div className="space-y-8">
       {groups.map((group) => (
-        <section key={group.key} aria-label={group.heading} className="space-y-3">
+        <section
+          key={group.key}
+          aria-label={group.heading}
+          className="space-y-3"
+        >
           <div className="flex items-center gap-3">
-            <CalendarDays aria-hidden="true" className="h-5 w-5 shrink-0 text-jar-sage" />
-            <h2 className="text-lg font-semibold text-jar-charcoal">{group.heading}</h2>
+            <CalendarDays
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-jar-sage"
+            />
+            <h2 className="text-lg font-semibold text-jar-charcoal">
+              {group.heading}
+            </h2>
             <span className="h-px flex-1 bg-[#E6EBE6]" aria-hidden="true" />
           </div>
           {group.entries.map((memory) => (
-            <Card key={memory.id} className="rounded-2xl border-[#E6EBE6] shadow-sm">
+            <Card
+              key={memory.id}
+              className="rounded-2xl border-[#E6EBE6] bg-white shadow-sm"
+            >
               <CardContent className="pt-6">
-                <p className="whitespace-pre-wrap break-words text-jar-charcoal">{memory.content}</p>
+                <p className="whitespace-pre-wrap break-words text-jar-charcoal">
+                  {memory.content}
+                </p>
               </CardContent>
               <CardFooter>
                 <EntryActions id={memory.id} content={memory.content} />
