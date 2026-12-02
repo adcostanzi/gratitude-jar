@@ -139,7 +139,7 @@ export default async function InsightsPage() {
         </div>
 
         {/* BODY */}
-        <div className="grid grid-cols-3 gap-10 w-full">
+        <div className="grid lg:grid-cols-3 lg:gap-10 w-full grid-cols-1 ">
         
           {/* Chart */}
           <Tabs defaultValue="weekly" className="col-span-2">
@@ -148,17 +148,15 @@ export default async function InsightsPage() {
               <TabsTrigger className="text-jar-charcoal dark:text-jar-charcoal dark:hover:text-jar-charcoal dark:data-[state=active]:bg-white dark:data-[state=active]:text-jar-charcoal" value="monthly">Month</TabsTrigger>
             </TabsList>
             <TabsContent value="weekly">
-              <InsightsChart chartData={dailyChartData} className="col-span-2 h-full" week={true} totalEntries={totalEntries} periodEntries={weeklyEntries}/>
+              <InsightsChart chartData={dailyChartData} className="col-span-2 h-full" isWeekSelected={true} totalEntries={totalEntries} periodEntries={weeklyEntries}/>
             </TabsContent>
             <TabsContent value="monthly">
-              <InsightsChart chartData={monthlyChartData} className="col-span-2 h-full" week={false} totalEntries={totalEntries} periodEntries={yearEntries}/>
+              <InsightsChart chartData={monthlyChartData} className="col-span-2 h-full" isWeekSelected={false} totalEntries={totalEntries} periodEntries={yearEntries}/>
             </TabsContent>
           </Tabs>
 
-
-
           {/* Scroll Area */}
-          <ScrollArea className="col-span-1"> 
+          <ScrollArea className="col-span-1 max-h-[550px] mt-10"> 
             <h2 className="font-bold text-center">Today's Memories</h2>
             <Separator className="my-2" />
             {todayEntries?.map((entry) => (

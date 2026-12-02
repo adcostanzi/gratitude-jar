@@ -47,7 +47,7 @@ export default async function JarCRUDPage() {
     const entries = await readGratitudeEntry()
 
     return (
-        <main className="p-8">
+        <main className="light-form-surface min-h-screen bg-white p-8 text-jar-charcoal">
             {/* LOGOUT */}
             <div className="mb-4">
                 <Button onClick={logout}>
