@@ -113,7 +113,7 @@ export default function HistoryFilters({ from: initialFrom, to: initialTo, tag: 
   return (
     <form
       onSubmit={applyFilters}
-      className="rounded-2xl border border-[#E6EBE6] bg-white p-5 shadow-sm"
+      className="light-form-surface rounded-2xl border border-[#E6EBE6] bg-white p-5 shadow-sm"
     >
       <div className="mb-4 flex items-center gap-2 font-semibold text-jar-charcoal">
         <CalendarDays className="h-5 w-5 text-jar-sage" aria-hidden="true" />

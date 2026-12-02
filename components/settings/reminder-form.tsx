@@ -34,7 +34,7 @@ export default function ReminderForm({
   const [timezone, setTimezone] = useState(preferences?.timezone ?? "MST");
 
   return (
-    <form action={formAction} className="space-y-5 p-6 sm:px-10">
+    <form action={formAction} className="light-form-surface space-y-5 p-6 sm:px-10">
       <div className="flex items-center justify-between gap-4 border-b border-[#E6EBE6] pb-5">
         <div>
           <label htmlFor="email-reminders" className="font-semibold">
