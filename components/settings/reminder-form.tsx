@@ -16,7 +16,15 @@ const initialResult: SavePreferencesResult = {
   success: false,
   message: "",
 };
-
+const timeZoneOptions = [
+  { value: "America/Los_Angeles", label: "Pacific (Los Angeles)" },
+  { value: "America/Denver", label: "Mountain (Denver)" },
+  { value: "America/Winnipeg", label: "Central (Winnipeg)" },
+  { value: "America/New_York", label: "Eastern (New York)" },
+  { value: "America/Halifax", label: "Atlantic (Halifax)" },
+  { value: "MST", label: "Mountain Standard Time" },
+  { value: "UTC", label: "UTC-0" },
+];
 export default function ReminderForm({
   preferences,
 }: {
@@ -34,7 +42,10 @@ export default function ReminderForm({
   const [timezone, setTimezone] = useState(preferences?.timezone ?? "MST");
 
   return (
-    <form action={formAction} className="light-form-surface space-y-5 p-6 sm:px-10">
+    <form
+      action={formAction}
+      className="light-form-surface space-y-5 p-6 sm:px-10"
+    >
       <div className="flex items-center justify-between gap-4 border-b border-[#E6EBE6] pb-5">
         <div>
           <label htmlFor="email-reminders" className="font-semibold">
@@ -78,17 +89,27 @@ export default function ReminderForm({
           Time zone
         </label>
         <p className="mb-2 text-sm text-jar-gray">
-          Use MST for a fixed UTC−7, or a name such as America/Denver.
+          Choose the time zone where you want to receive your reminder.
         </p>
-        <input
+
+        <select
           id="timezone"
           name="timezone"
-          type="text"
           required
           value={timezone}
           onChange={(event) => setTimezone(event.target.value)}
-          className="w-full rounded-xl border border-gray-300 bg-white p-3 sm:max-w-xs"
-        />
+          className="w-full rounded-xl border border-gray-300 bg-white p-3 text-jar-charcoal sm:max-w-xs"
+        >
+          {!timeZoneOptions.some((option) => option.value === timezone) && (
+            <option value={timezone}>Current setting: {timezone}</option>
+          )}
+
+          {timeZoneOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <button
