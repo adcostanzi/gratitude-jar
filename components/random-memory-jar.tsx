@@ -91,7 +91,17 @@ export default function RandomMemoryJar({ hasEntries }: RandomMemoryJarProps) {
         ) : error ? (
           <p role="alert">{error}</p>
         ) : memory ? (
-          <p className="whitespace-pre-wrap">{memory.content}</p>
+          <div className="space-y-2">
+            <time dateTime={memory.created} className="block text-sm">
+              {new Date(memory.created).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+
+            <p className="whitespace-pre-wrap">{memory.content}</p>
+          </div>
         ) : (
           <p>
             Your jar is empty. Close this window to add your first gratitude.
