@@ -18,7 +18,7 @@ const initialResult: SavePreferencesResult = {
 };
 
 const timeZoneOptions = [
-  { value: "America/Argentina/Mendoza", label: "Argentina (Mendoza)" },
+  { value: "America/Argentina/Mendoza", label: "Argentina (Buenos Aires)" },
   { value: "America/Los_Angeles", label: "Pacific (Los Angeles)" },
   { value: "America/Denver", label: "Mountain (Denver)" },
   { value: "America/Winnipeg", label: "Central (Winnipeg)" },
