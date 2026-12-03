@@ -84,6 +84,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - You can register or log in using a test account.
 - The application connects successfully to Supabase.
 
+### Demo Account (Testing Only)
+
+You can use this account to test the Memories page, pagination, filters, and other features with sample gratitude entries:
+
+- **Email:** `gratitude.demo@example.com`
+- **Password:** `Demo123!`
+
+**Note:** This is a shared demonstration account, not a personal account. Anyone who can read this README can sign in with these credentials. Only use fake test data with this account, never personal information, and change or disable the credentials when the demo is over. Do not reuse this password for another account.
+
 ### Useful Commands
 
 | Command        | Description                          |

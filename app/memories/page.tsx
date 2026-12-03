@@ -6,6 +6,7 @@ import AddEntryDialog from "@/components/ui/add-entry-dialog";
 import HistoryFilters from "@/components/memories/history-filters";
 import MemoryDayGroups from "@/components/memories/memory-day-groups";
 import HistoryPagination from "@/components/memories/history-pagination";
+import { MemoryActionNotifications } from "@/components/memories/action-notifications";
 
 type Parameters = {
   from?: string | string[];
@@ -96,6 +97,7 @@ export default async function MemoriesPage({ searchParams }: Props) {
   const visibleTo = memories.length === 0 ? 0 : Math.min(page * pageSize, total);
 
   return (
+    <MemoryActionNotifications>
     <main className="min-h-screen bg-white px-6 pb-32 pt-8 text-jar-charcoal md:py-12">
       <div className="mx-auto max-w-4xl space-y-6">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -144,7 +146,7 @@ export default async function MemoriesPage({ searchParams }: Props) {
                 )}
               </div>
             ) : (
-              <MemoryDayGroups memories={memories} />
+              <MemoryDayGroups memories={memories} tags={tags} />
             )}
             {total > 0 && (
               <HistoryPagination page={page} totalPages={totalPages} query={pageQuery} />
@@ -153,5 +155,6 @@ export default async function MemoriesPage({ searchParams }: Props) {
         )}
       </div>
     </main>
+    </MemoryActionNotifications>
   );
 }
