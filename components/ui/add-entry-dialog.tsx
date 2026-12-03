@@ -94,6 +94,11 @@ export default function AddEntryDialog({ content }: AddEntryDialogProps) {
       return;
     }
 
+    if (gratitude.length > 500) {
+      setError("Grateful entry should be lesser than 500 characters.");
+      return;
+    }
+
     formData.set("content", gratitude);
 
     setError("");
