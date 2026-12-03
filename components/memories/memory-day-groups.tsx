@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CalendarDays } from "lucide-react";
 import EntryActions from "@/components/memories/entry-actions";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import type { HistoryTag } from "@/lib/jar-entry/history";
 
 type Memory = { id: string; content: string; created: string };
 
@@ -27,7 +28,7 @@ function dayInfo(value: string, timeZone: string) {
   };
 }
 
-export default function MemoryDayGroups({ memories }: { memories: Memory[] }) {
+export default function MemoryDayGroups({ memories, tags }: { memories: Memory[]; tags: HistoryTag[] }) {
   // UTC is consistent between server rendering and initial hydration. After
   // mounting, headings use the visitor's local calendar days.
   const [timeZone, setTimeZone] = useState("UTC");
@@ -78,7 +79,7 @@ export default function MemoryDayGroups({ memories }: { memories: Memory[] }) {
                 </p>
               </CardContent>
               <CardFooter>
-                <EntryActions id={memory.id} content={memory.content} />
+                <EntryActions id={memory.id} content={memory.content} tags={tags} />
               </CardFooter>
             </Card>
           ))}
