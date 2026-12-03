@@ -24,7 +24,7 @@ const timeZoneOptions = [
   { value: "America/Winnipeg", label: "Central (Winnipeg)" },
   { value: "America/New_York", label: "Eastern (New York)" },
   { value: "America/Halifax", label: "Atlantic (Halifax)" },
-  { value: "MST", label: "Mountain Standard Time (UTC-7, fixed)" },
+  { value: "MST", label: "Mountain Standard Time (UTC-7)" },
   { value: "UTC", label: "UTC" },
 ];
 
