@@ -93,8 +93,6 @@ export default function EntryActions({ id, content, tags }: Props) {
     selectedTagIds.forEach((tagId) => formData.append("tags", tagId));
 
     try {
-      // Preserve Daniel's existing content-only update path when the tag list
-      // is unchanged. Use the atomic RPC only when tag assignments are edited.
       if (tagsChanged) {
         const result = await updateGratitudeEntryWithTags(formData);
         if (!result.ok) {

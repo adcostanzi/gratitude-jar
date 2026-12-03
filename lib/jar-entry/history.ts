@@ -20,7 +20,6 @@ type HistoryOptions = {
   tagId?: string;
 };
 
-// Keep the Memories read separate from Daniel's working CRUD actions.
 // Filtering through tags_entry directly avoids requiring a PostgREST foreign-key
 // relationship between gratitude_entry and tags_entry.
 export async function readHistoryPage({ page, startUtc, endUtc, tagId }: HistoryOptions) {
