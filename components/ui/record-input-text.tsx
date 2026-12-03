@@ -6,49 +6,82 @@ import { Mic, Square } from "lucide-react";
 export default function RecordText() {
   const [isRecording, setIsRecording] = useState(false);
   const [contentValue, setContentValue] = useState("");
-  const recognitionRef = useRef<any>(null);
   const [recordingError, setRecordingError] = useState("");
+  const recognitionRef = useRef<any>(null);
+  const isUserRecordingRef = useRef<any>(false);
+  const textRef = useRef<any>("");
 
   // Recording Function
   const voiceRecording = () => {
-    // Init Browser Speech Recognition (Chrome/Edge)
-    const SpeechRecognition =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
-    const rec = new SpeechRecognition();
-    rec.lang = "en-EN";
-    rec.interimResults = false;
-    rec.continuous = false;
 
-    // If recording, stop recording
-    if (isRecording) {
+    // If user is recording, stop recording
+    if (isUserRecordingRef.current) {
+      
       if (recognitionRef.current) {
+        setIsRecording(false)
+        isUserRecordingRef.current = false;
         recognitionRef.current.stop();
       }
       return;
     }
 
-    // Define isRecording state on start/end
+    // Init Browser Speech Recognition instance (Chrome/Edge)
+    const SpeechRecognition =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
+    const rec = new SpeechRecognition();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.continuous = false;
+
+    // When start recording, set user and system recording true
     rec.onstart = () => {
       setIsRecording(true);
-    };
-    rec.onend = () => {
-      setIsRecording(false);
+      isUserRecordingRef.current = true;
     };
 
-    // When stop recording, save text to input
+    // Process recording and save text to ref
     rec.onresult = async (event: any) => {
       const transcript = event.results[0][0].transcript;
-      setContentValue(transcript);
+
+      if (textRef.current != "")
+        {textRef.current = textRef.current + " " + transcript}
+      else
+        {textRef.current = transcript}
     };
 
-    // Persistent recording
+    // When close recording
+    rec.onend = () => {
+      // send to text area
+      setContentValue(textRef.current)
+
+      // restart instance if user keeps recording
+      if (isUserRecordingRef.current) {
+        rec.start() 
+      }
+    };
+
+    // Show error if permissions are denied
+    rec.onerror = (event:any) => {
+      if (event.error == "not-allowed") {
+        setRecordingError("Microphone not allowed") 
+      } else {
+        console.log("Recording error: " + event.error)
+      }
+      
+    }
+
+    // Set persistent recording
     recognitionRef.current = rec;
 
-    // Init recording
+    // Start recording
     rec.start();
+
+    // Persist user recording state
+    isUserRecordingRef.current = true;
+    
   };
-  // End Recording
+  
   return (
     <>
       <div>
@@ -61,7 +94,11 @@ export default function RecordText() {
           name="content"
           placeholder="Write or record what you are grateful for..."
           value={contentValue}
-          onChange={(event) => setContentValue(event.target.value)}
+          onChange={(event) => {
+            setContentValue(event.target.value)
+            textRef.current = event.target.value
+            if (isUserRecordingRef.current) { voiceRecording() }
+          }}
           maxLength={500}
           rows={4}
           required
