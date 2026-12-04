@@ -19,21 +19,25 @@ type Parameters = {
 
 type Props = { searchParams: Promise<Parameters> };
 
+// Get one value from the URL.
 function single(value: string | string[] | undefined) {
   return typeof value === "string" ? value : "";
 }
 
+// Check if a date is valid.
 function validDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     !Number.isNaN(Date.parse(`${value}T00:00:00.000Z`)) &&
     new Date(`${value}T00:00:00.000Z`).toISOString().slice(0, 10) === value;
 }
 
+// Check if a timestamp is valid.
 function validIso(value: string) {
   return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) &&
     !Number.isNaN(Date.parse(value));
 }
 
+// Load the memories and filters for the current user.
 export default async function MemoriesPage({ searchParams }: Props) {
   const supabase = await createClient();
   const { data: auth, error: authError } = await supabase.auth.getClaims();
@@ -46,7 +50,7 @@ export default async function MemoriesPage({ searchParams }: Props) {
   const end = validDate(to) ? to : "";
   const invalidRange = Boolean(start && end && start > end);
   const requestedTag = single(query.tag);
-  // IDs are UUIDs. Reject malformed URLs rather than sending them to PostgreSQL.
+  // Make sure the tag ID is valid.
   const tag = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestedTag)
     ? requestedTag : "";
   const requestedPage = single(query.page);
@@ -54,8 +58,7 @@ export default async function MemoriesPage({ searchParams }: Props) {
     ? Math.min(1000000, Number(requestedPage)) : 1;
   const filtersApplied = Boolean(start || end || tag);
 
-  // Prefer the browser-generated local date bounds, falling back to UTC for
-  // manually entered URLs. The Supabase timestamp column is TIMESTAMPTZ.
+  // Use the selected dates to filter memories.
   const rawStartUtc = single(query.fromUtc);
   const rawEndUtc = single(query.toUtc);
   const startUtc = start
@@ -85,8 +88,7 @@ export default async function MemoriesPage({ searchParams }: Props) {
   }
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  // Preserve the current filters and the browser-computed date boundaries
-  // when moving between pages, so the next page shows the same date range.
+  // Keep the filters when changing pages.
   const pageQuery: Record<string, string> = {};
   if (start) pageQuery.from = start;
   if (end) pageQuery.to = end;

@@ -17,11 +17,10 @@ type DateFieldProps = {
   onChange: (value: string) => void;
 };
 
+// Open the calendar when the date field is clicked.
 function openNativeCalendar(input: HTMLInputElement | null) {
   if (!input) return;
 
-  // showPicker opens the browser's calendar when the user clicks anywhere
-  // in the field, not just the small built-in calendar indicator.
   try {
     if (typeof input.showPicker === "function") {
       input.showPicker();
@@ -29,11 +28,12 @@ function openNativeCalendar(input: HTMLInputElement | null) {
       input.focus();
     }
   } catch {
-    // Browsers that restrict showPicker still allow normal date input.
+    // Focus the input if the calendar cannot open.
     input.focus();
   }
 }
 
+// Show a date field with a calendar button.
 function DateField({ id, label, value, min, max, onChange }: DateFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -67,8 +67,7 @@ function DateField({ id, label, value, min, max, onChange }: DateFieldProps) {
 }
 
 
-// The browser supplies local midnight boundaries. This ensures an entry
-// written late at night appears on the user's *local* calendar date.
+// Let the user filter memories by date or tag.
 export default function HistoryFilters({ from: initialFrom, to: initialTo, tag: initialTag, tags }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -77,6 +76,7 @@ export default function HistoryFilters({ from: initialFrom, to: initialTo, tag: 
   const [tag, setTag] = useState(initialTag);
   const [message, setMessage] = useState("");
 
+  // Apply the selected filters to the Memories page.
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (from && to && from > to) {
@@ -102,6 +102,7 @@ export default function HistoryFilters({ from: initialFrom, to: initialTo, tag: 
     });
   }
 
+  // Clear the selected filters.
   function clearFilters() {
     setFrom("");
     setTo("");
