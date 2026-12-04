@@ -21,11 +21,12 @@ type Notify = (notification: Notification) => void;
 
 const ActionNotificationContext = createContext<Notify | null>(null);
 
+// Show a success message after editing or deleting.
 export function MemoryActionNotifications({ children }: { children: ReactNode }) {
   const [notification, setNotification] = useState<Notification | null>(null);
   const notify = useCallback<Notify>((next) => setNotification(next), []);
 
-  // Match the 2.5-second confirmation used by Add Gratitude.
+  // Hide the message after a short time.
   useEffect(() => {
     if (!notification) return;
     const timer = window.setTimeout(() => setNotification(null), 2500);
@@ -50,6 +51,7 @@ export function MemoryActionNotifications({ children }: { children: ReactNode })
   );
 }
 
+// Let other components show a success message.
 export function useMemoryActionNotification(): Notify {
   const notify = useContext(ActionNotificationContext);
   if (!notify) throw new Error("Missing MemoryActionNotifications provider");

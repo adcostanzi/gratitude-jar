@@ -8,6 +8,7 @@ import type { HistoryTag } from "@/lib/jar-entry/history";
 
 type Memory = { id: string; content: string; created: string };
 
+// Get the date and heading for a memory.
 function dayInfo(value: string, timeZone: string) {
   const date = new Date(value);
   const options: Intl.DateTimeFormatOptions = {
@@ -28,9 +29,9 @@ function dayInfo(value: string, timeZone: string) {
   };
 }
 
+// Group memories by day.
 export default function MemoryDayGroups({ memories, tags }: { memories: Memory[]; tags: HistoryTag[] }) {
-  // UTC is consistent between server rendering and initial hydration. After
-  // mounting, headings use the visitor's local calendar days.
+  // Show dates in the user's time zone.
   const [timeZone, setTimeZone] = useState("UTC");
   useEffect(() => {
     setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");

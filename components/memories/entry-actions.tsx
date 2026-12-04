@@ -22,6 +22,7 @@ import type { HistoryTag } from "@/lib/jar-entry/history";
 
 type Props = { id: string; content: string; tags: HistoryTag[] };
 
+// Show the edit and delete options for a memory.
 export default function EntryActions({ id, content, tags }: Props) {
   const router = useRouter();
   const notify = useMemoryActionNotification();
@@ -37,12 +38,12 @@ export default function EntryActions({ id, content, tags }: Props) {
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [originalTagIds, setOriginalTagIds] = useState<string[]>([]);
 
-  // Read the current tags only when the user opens Edit. It is important not
-  // to overwrite the saved tags if reading the relationships fails.
+  // Load the tags when Edit is opened.
   useEffect(() => {
     if (!editing) return;
     let active = true;
 
+    // Get the tags already saved for this memory.
     async function loadEntryTags() {
       setLoadingEntryTags(true);
       setTagError("");
@@ -76,12 +77,14 @@ export default function EntryActions({ id, content, tags }: Props) {
     [...originalTagIds].sort().join("|");
   const hasChanges = draft.trim() !== content.trim() || tagsChanged;
 
+  // Add or remove a selected tag.
   function toggleTag(tagId: string, checked: boolean) {
     setSelectedTagIds((current) => checked
       ? [...current.filter((item) => item !== tagId), tagId]
       : current.filter((item) => item !== tagId));
   }
 
+  // Save the changes and show a notification.
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!draft.trim() || saving || loadingEntryTags || tagError || !hasChanges) return;
@@ -93,8 +96,7 @@ export default function EntryActions({ id, content, tags }: Props) {
     selectedTagIds.forEach((tagId) => formData.append("tags", tagId));
 
     try {
-      // Preserve Daniel's existing content-only update path when the tag list
-      // is unchanged. Use the atomic RPC only when tag assignments are edited.
+      // Update text and tags together when tags change.
       if (tagsChanged) {
         const result = await updateGratitudeEntryWithTags(formData);
         if (!result.ok) {
@@ -117,6 +119,7 @@ export default function EntryActions({ id, content, tags }: Props) {
     }
   }
 
+  // Delete the memory and show a notification.
   async function remove() {
     if (removing) return;
     setDeleteError("");
@@ -124,8 +127,7 @@ export default function EntryActions({ id, content, tags }: Props) {
     try {
       await deleteEntry(id);
       setDeleting(false);
-      // This notification is rendered above the memory list, so it won't
-      // disappear when the deleted card is removed by router.refresh().
+      // Keep the notification visible after the memory is removed.
       notify({
         title: "Gratitude deleted!",
         description: "Your memory has been removed from your jar.",
@@ -240,6 +242,7 @@ export default function EntryActions({ id, content, tags }: Props) {
   );
 }
 
+// Show the memory date in the local time zone.
 export function MemoryDate({ value }: { value: string }) {
   const date = new Date(value);
   const [label, setLabel] = useState(() =>

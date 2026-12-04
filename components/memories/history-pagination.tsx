@@ -7,9 +7,11 @@ type Props = {
   query: Record<string, string>;
 };
 
+// Show the page buttons for memories.
 export default function HistoryPagination({ page, totalPages, query }: Props) {
   if (totalPages <= 1) return null;
 
+  // Build a page link with the current filters.
   function pageHref(nextPage: number) {
     const params = new URLSearchParams(query);
     if (nextPage === 1) params.delete("page");

@@ -20,9 +20,7 @@ type HistoryOptions = {
   tagId?: string;
 };
 
-// Keep the Memories read separate from Daniel's working CRUD actions.
-// Filtering through tags_entry directly avoids requiring a PostgREST foreign-key
-// relationship between gratitude_entry and tags_entry.
+// Get memories with filters and pagination.
 export async function readHistoryPage({ page, startUtc, endUtc, tagId }: HistoryOptions) {
   const supabase = await createClient();
   const { data: auth, error: authError } = await supabase.auth.getClaims();
@@ -38,7 +36,7 @@ export async function readHistoryPage({ page, startUtc, endUtc, tagId }: History
   const safePage = Math.max(1, Math.floor(page));
   const firstRow = (safePage - 1) * HISTORY_PAGE_SIZE;
 
-  // No tag selected: keep efficient database-side filtering and pagination.
+  // Get the current page when no tag is selected.
   if (!tagId) {
     let query = supabase
       .from("gratitude_entry")
@@ -62,8 +60,7 @@ export async function readHistoryPage({ page, startUtc, endUtc, tagId }: History
     };
   }
 
-  // Read the junction table directly instead of using tags_entry!inner.
-  // Fetch links in batches to avoid Supabase's default 1,000-row response cap.
+  // Find the entries that have this tag.
   const taggedEntryIds = new Set<string>();
   const linkBatchSize = 500;
   for (let offset = 0; ; offset += linkBatchSize) {
@@ -83,10 +80,7 @@ export async function readHistoryPage({ page, startUtc, endUtc, tagId }: History
     return { entries: [] as HistoryEntry[], tags: (tags ?? []) as HistoryTag[], total: 0, pageSize: HISTORY_PAGE_SIZE };
   }
 
-  // Search entry IDs in small batches to avoid very long URLs and preserve the
-  // authenticated user's ownership and optional date restrictions. Each batch
-  // returns its count and its best candidates for the requested page; merging
-  // them produces the correct global newest-first page and total count.
+  // Load matching entries in smaller groups.
   const ids = Array.from(taggedEntryIds);
   const entryBatchSize = 100;
   const candidates: HistoryEntry[] = [];

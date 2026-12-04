@@ -3,12 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-// Keep tag updates separate from Daniel's working CRUD actions. Supabase runs
-// this RPC as a single transaction so text and tag changes succeed together.
 export type UpdateWithTagsResult =
   | { ok: true }
   | { ok: false; message: string; code?: string };
 
+// Update the memory text and its tags in Supabase.
 export async function updateGratitudeEntryWithTags(
   formData: FormData,
 ): Promise<UpdateWithTagsResult> {
@@ -40,8 +39,7 @@ export async function updateGratitudeEntryWithTags(
   });
 
   if (error) {
-    // Log diagnostic fields on the server rather than exposing SQL internals
-    // or user data to visitors in production.
+    // Log the error on the server.
     console.error("Failed to update gratitude and tags:", {
       code: error.code,
       message: error.message,
