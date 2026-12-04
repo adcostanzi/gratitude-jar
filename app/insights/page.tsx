@@ -72,7 +72,8 @@ export default async function InsightsPage() {
   
   // Set last 7 week
   const last7days = new Date();
-  last7days.setDate(last7days.getDate() - 7);
+  last7days.setDate(last7days.getDate() - 6);
+  last7days.setHours(0,0,0,0);
   
   // Set actual year
   const year = (new Date()).getFullYear();
@@ -120,7 +121,7 @@ export default async function InsightsPage() {
   const monthlyChartData = sortElements(monthlyData, today.getMonth())
 
   // Get today's entries
-  today.setDate(today.getDate() - 1);
+  today.setHours(0,0,0,0);
   const todayEntries = lastWeekEntries?.filter((entry) => {
     return new Date(entry.created) > today;
   });
